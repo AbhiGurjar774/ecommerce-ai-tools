@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcomAI Vault — Elite E-Commerce AI Directory</title>
+
+    <!-- Google Analytics (GA4) Tracking Code - Replace G-XXXXXXXXXX with your real ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #06080d;
+            --bg-secondary: #0e1320;
+            --bg-card: rgba(19, 25, 41, 0.72);
+            --bg-card-hover: rgba(27, 35, 58, 0.92);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-glow: rgba(99, 102, 241, 0.5);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-primary: #6366f1;
+            --accent-secondary: #a855f7;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --gradient-hero: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.65);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.16) 0%, transparent 42%),
+                radial-gradient(circle at 88% 20%, rgba(168, 85, 247, 0.14) 0%, transparent 45%);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky; top: 0; z-index: 100;
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            background: rgba(6, 8, 13, 0.85);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.9rem 5%;
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; }
+        .logo-icon {
+            width: 34px; height: 34px; border-radius: 10px; background: var(--gradient-hero);
+            display: grid; place-items: center; font-size: 1.1rem; box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+        }
+        .nav-actions { display: flex; align-items: center; gap: 8px; }
+        .nav-btn {
+            background: var(--bg-secondary); border: 1px solid var(--border-color); color: var(--text-main);
+            padding: 8px 13px; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
+            cursor: pointer; display: flex; align-items: center; gap: 6px; transition: 0.2s;
+        }
+        .nav-btn:hover { border-color: var(--accent-primary); }
+        .nav-btn.active { background: rgba(99, 102, 241, 0.22); border-color: var(--accent-primary); color: #a5b4fc; }
+        .nav-btn.add-btn { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; }
+        .nav-btn.add-btn:hover { background: #4f46e5; }
+        .badge-count { background: rgba(255,255,255,0.18); color: #fff; font-size: 0.72rem; padding: 1px 7px; border-radius: 99px; }
+
+        /* Hero */
+        .hero { text-align: center; padding: 3rem 5% 1.8rem; max-width: 860px; margin: 0 auto; }
+        .hero-pill {
+            display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 99px;
+            background: rgba(99, 102, 241, 0.12); border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #a5b4fc; font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem;
+        }
+        .hero h1 { font-size: clamp(1.9rem, 5vw, 3.1rem); font-weight: 800; line-height: 1.15; letter-spacing: -1px; margin-bottom: 0.9rem; }
+        .hero h1 .gradient-text { background: var(--gradient-hero); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: var(--text-muted); font-size: 0.98rem; line-height: 1.6; max-width: 640px; margin: 0 auto; }
+
+        /* Controls */
+        .controls-wrapper { max-width: 1240px; margin: 0 auto 1.8rem; padding: 0 5%; }
+        .search-filter-row {
+            display: grid; grid-template-columns: 1fr auto auto; gap: 10px;
+            max-width: 960px; margin: 0 auto 1.2rem;
+        }
+        @media (max-width: 768px) { .search-filter-row { grid-template-columns: 1fr; } }
+
+        .search-box { position: relative; }
+        .search-box input {
+            width: 100%; padding: 13px 16px 13px 44px; border-radius: 12px;
+            background: var(--bg-secondary); border: 1px solid var(--border-color);
+            color: var(--text-main); font-size: 0.92rem; outline: none; transition: 0.25s;
+        }
+        .search-box input:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18); }
+        .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+
+        .control-select {
+            background: var(--bg-secondary); color: var(--text-main); border: 1px solid var(--border-color);
+            padding: 12px 14px; border-radius: 12px; font-size: 0.85rem; font-weight: 600; outline: none; cursor: pointer;
+        }
+
+        .stats-bar {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+            color: var(--text-muted); font-size: 0.84rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border-color);
+        }
+
+        /* Grid & Cards */
+        .tools-grid {
+            max-width: 1240px; margin: 0 auto 4rem; padding: 0 5%;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px;
+        }
+        .tool-card {
+            background: var(--bg-card); backdrop-filter: blur(12px); border: 1px solid var(--border-color);
+            border-radius: 18px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+            transition: all 0.28s ease; box-shadow: var(--shadow-card); position: relative;
+        }
+        .tool-card:hover {
+            transform: translateY(-4px); background: var(--bg-card-hover);
+            border-color: var(--border-glow); box-shadow: 0 18px 40px -10px rgba(99, 102, 241, 0.24);
+        }
+
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+        .tool-identity { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .tool-avatar {
+            width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+            font-weight: 800; font-size: 1.2rem; color: #fff; flex-shrink: 0;
+        }
+        .tool-title-wrap h3 { font-size: 1.06rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .tool-title-wrap h3:hover { color: #a5b4fc; }
+        .tool-category { font-size: 0.77rem; color: #a5b4fc; font-weight: 500; display: block; margin-top: 2px; }
+
+        .status-badge { font-size: 0.68rem; padding: 2px 7px; border-radius: 99px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+        .badge-popular { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+        .badge-new { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+
+        .save-btn {
+            background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color); color: var(--text-muted);
+            width: 34px; height: 34px; border-radius: 9px; cursor: pointer; display: grid; place-items: center;
+            font-size: 1rem; flex-shrink: 0; transition: 0.2s;
+        }
+        .save-btn.saved { background: rgba(245, 158, 11, 0.16); border-color: var(--accent-amber); color: var(--accent-amber); }
+
+        .tool-desc { color: #cbd5e1; font-size: 0.88rem; line-height: 1.55; margin-bottom: 14px; }
+
+        .tool-meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+        .tag { font-size: 0.72rem; padding: 4px 9px; border-radius: 6px; font-weight: 600; }
+        .pricing-free { background: rgba(16, 185, 129, 0.14); color: #34d399; }
+        .pricing-freemium { background: rgba(99, 102, 241, 0.15); color: #a5b4fc; }
+        .pricing-paid { background: rgba(245, 158, 11, 0.14); color: #fbbf24; }
+        .link-type-tag { background: rgba(255, 255, 255, 0.06); color: #cbd5e1; border: 1px solid var(--border-color); }
+
+        .card-footer {
+            display: flex; align-items: center; justify-content: space-between;
+            padding-top: 12px; border-top: 1px solid var(--border-color); gap: 8px;
+        }
+        .btn-details {
+            background: transparent; border: 1px solid var(--border-color); color: var(--text-main);
+            padding: 7px 12px; border-radius: 9px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+        }
+        .btn-details:hover { background: rgba(255,255,255,0.08); }
+
+        .btn-smart-link {
+            text-decoration: none; padding: 7px 13px; border-radius: 9px; font-size: 0.78rem;
+            font-weight: 600; display: inline-flex; align-items: center; gap: 5px; transition: 0.2s;
+        }
+        .btn-play-link { background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45); color: #34d399; }
+        .btn-play-link:hover { background: rgba(16, 185, 129, 0.3); }
+        .btn-web-link { background: var(--accent-primary); color: #fff; }
+        .btn-web-link:hover { background: #4f46e5; }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82); backdrop-filter: blur(8px);
+            display: none; place-items: center; padding: 18px; z-index: 999; overflow-y: auto;
+        }
+        .modal-overlay.open { display: grid; }
+        .modal-box {
+            background: #101524; border: 1px solid var(--border-glow); border-radius: 20px;
+            max-width: 520px; width: 100%; padding: 24px; position: relative;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.85); animation: popIn 0.2s ease;
+        }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .close-modal {
+            position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.08);
+            border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1rem;
+        }
+
+        /* Add Tool Form */
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; font-weight: 600; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 10px 12px; border-radius: 10px; background: var(--bg-secondary);
+            border: 1px solid var(--border-color); color: var(--text-main); font-size: 0.88rem; outline: none;
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--accent-primary); }
+        .code-output-box {
+            margin-top: 14px; background: #06080d; border: 1px solid var(--border-color);
+            border-radius: 10px; padding: 10px; font-family: monospace; font-size: 0.78rem; color: #34d399;
+            word-break: break-all; display: none;
+        }
+
+        /* Modal Action Buttons */
+        .modal-footer-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border-color); }
+        .utility-actions { display: flex; gap: 8px; }
+        .btn-util {
+            background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: #cbd5e1;
+            padding: 7px 11px; border-radius: 8px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+        }
+        .btn-util:hover { background: rgba(255,255,255,0.12); }
+        .btn-report { color: #fda4af; border-color: rgba(244, 63, 94, 0.3); }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed; bottom: 22px; right: 22px; background: #1e293b; color: #fff;
+            border: 1px solid var(--accent-primary); padding: 12px 18px; border-radius: 12px;
+            font-size: 0.85rem; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            z-index: 2000; opacity: 0; transform: translateY(15px); pointer-events: none; transition: 0.25s;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        .empty-state { grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; color: var(--text-muted); }
+        footer { text-align: center; padding: 2rem 5%; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.84rem; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">⚡</div>
+            <span>EcomAI Vault</span>
+        </div>
+        <div class="nav-actions">
+            <button class="nav-btn" id="savedFilterBtn" onclick="toggleSavedView()">
+                ★ Saved <span class="badge-count" id="savedCount">0</span>
+            </button>
+            <button class="nav-btn add-btn" onclick="openAddModal()">+ Add Tool</button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-pill" id="heroCountBadge">✦ 50 Curated E-Commerce AI Tools</div>
+        <h1>Scale Your Store With <span class="gradient-text">Elite AI Tools</span></h1>
+        <p>Smart directory with automatic Play Store & Official Website routing, instant search, live tool additions, and verified e-commerce workflows.</p>
+    </header>
+
+    <section class="controls-wrapper">
+        <div class="search-filter-row">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search tools by name, category, or use case...">
+            </div>
+            <select class="control-select" id="categorySelect">
+                <option value="All">All Categories</option>
+            </select>
+            <select class="control-select" id="priceSelect">
+                <option value="All">All Pricing</option>
+                <option value="Free">Free / Freemium</option>
+                <option value="Paid">Paid / Trial</option>
+            </select>
+        </div>
+
+        <div class="stats-bar">
+            <span id="resultsCount">Showing 50 tools</span>
+            <select class="control-select" style="padding: 6px 10px; font-size: 0.8rem;" id="sortSelect">
+                <option value="id">Sort: Default (#1–#50)</option>
+                <option value="popular">Sort: Popular & New First</option>
+                <option value="name">Sort: A to Z</option>
+            </select>
+        </div>
+    </section>
+
+    <main class="tools-grid" id="toolsGrid"></main>
+
+    <!-- Tool Detail Modal -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal-box" id="detailModalContent"></div>
+    </div>
+
+    <!-- Add New Tool Modal -->
+    <div class="modal-overlay" id="addModal">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeAddModal()">✕</button>
+            <h2 style="font-size: 1.25rem; margin-bottom: 4px;">+ Add New AI Tool</h2>
+            <p style="color: var(--text-muted); font-size: 0.82rem; margin-bottom: 14px;">Saves directly to your site & generates clean code to copy.</p>
+            
+            <form id="addToolForm" onsubmit="handleAddTool(event)">
+                <div class="form-group">
+                    <label>Tool Name *</label>
+                    <input type="text" id="newToolName" required placeholder="e.g., Midjourney">
+                </div>
+                <div class="form-group">
+                    <label>Category *</label>
+                    <input type="text" id="newToolCat" required placeholder="e.g., Product Photo Editing">
+                </div>
+                <div class="form-group">
+                    <label>Pricing *</label>
+                    <select id="newToolPrice">
+                        <option value="Freemium (Free Plan Available)">Freemium (Free Plan Available)</option>
+                        <option value="Free">Free</option>
+                        <option value="Paid (Free Trial Available)">Paid (Free Trial Available)</option>
+                        <option value="Paid">Paid</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Play Store URL (Optional — Leave blank if not on Play Store)</label>
+                    <input type="url" id="newToolPlay" placeholder="https://play.google.com/store/apps/details?id=...">
+                </div>
+                <div class="form-group">
+                    <label>Official Website URL *</label>
+                    <input type="url" id="newToolWeb" required placeholder="https://example.com">
+                </div>
+                <div class="form-group">
+                    <label>Short Description *</label>
+                    <textarea id="newToolDesc" rows="2" required placeholder="Briefly explain how this tool helps online stores..."></textarea>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px;">
+                    <button type="button" class="btn-details" onclick="closeAddModal()">Cancel</button>
+                    <button type="submit" class="nav-btn add-btn">Save & Generate Code</button>
+                </div>
+            </form>
+
+            <div class="code-output-box" id="generatedCodeBox"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toastMsg"></div>
+
+    <footer>
+        EcomAI Vault — Built for E-Commerce Founders. Smart App & Web Routing Enabled.
+    </footer>
+    <script>
+        const DEFAULT_TOOLS = [
+            { id: 1, badge: "Popular", name: "Tidio", category: "Customer Support & Chatbot", price: "Freemium (Free Plan Available)", playUrl: "", webUrl: "https://www.tidio.com", desc: "Adds live chat and AI chatbots to online stores to answer customer questions instantly and boost sales." },
+            { id: 2, badge: "Popular", name: "Klaviyo", category: "Email & SMS Marketing", price: "Freemium (Free Plan Available)", playUrl: "", webUrl: "https://www.klaviyo.com", desc: "Automates personalized emails and SMS messages based on customer behavior, such as abandoned cart reminders." },
+            { id: 3, badge: "Popular", name: "Canva", category: "Product Image & Design", price: "Freemium (Free Plan Available)", playUrl: "https://play.google.com/store/apps/details?id=com.canva.editor", webUrl: "https://www.canva.com", desc: "Helps design and edit product photos, store banners, and social media posts quickly using AI tools." },
+            { id: 4, badge: "Popular", name: "Shopify Magic", category: "Content & Product Descriptions", price: "Free", playUrl: "", webUrl: "https://www.shopify.com/magic", desc: "Generates product descriptions, email drafts, and store FAQ responses automatically to save time." },
+            { id: 5, badge: "", name: "Judge.me", category: "Reviews & Social Proof", price: "Freemium (Free Plan Available)", playUrl: "", webUrl: "https://judge.me", desc: "Collects and displays customer product reviews and photos on online stores to build buyer trust." },
+            { id: 6, badge: "", name: "Octane AI", category: "Product Quiz & Personalization", price: "Paid (14-Day Free Trial)", playUrl: "", webUrl: "https://www.octaneai.com", desc: "Asks customers simple questions to recommend the right products and increase store conversion rates." },
+            { id: 7, badge: "Popular", name: "Photoroom", category: "Product Photo Editing", price: "Freemium (Free Plan Available)", playUrl: "https://play.google.com/store/apps/details?id=com.photoroom.app", webUrl: "https://www.photoroom.com", desc: "Removes backgrounds from product photos and turns them into studio-quality images automatically." },
+            { id: 8, badge: "", name: "Gorgias", category: "Customer Helpdesk", price: "Paid (Free Trial Available)", playUrl: "", webUrl: "https://www.gorgias.com", desc: "Centralizes customer messages from email, Instagram, WhatsApp, and live chat with AI-powered fast replies." },
+            { id: 9, badge: "", name: "Jasper AI", category: "Ad & Blog Copywriting", price: "Paid (7-Day Free Trial)", playUrl: "", webUrl: "https://www.jasper.ai", desc: "Writes high-converting Facebook ads, marketing emails, and SEO blog posts for e-commerce brands." },
+            { id: 10, badge: "", name: "Yotpo", category: "Loyalty & Reviews", price: "Freemium (Free Plan Available)", playUrl: "", webUrl: "https://www.yotpo.com", desc: "Encourages repeat purchases using reward points, referral programs, and verified customer reviews." },
+            { id: 11, badge: "", name: "Copy.ai", category: "Ad & Email Copywriting", price: "Freemium (Free Plan Available)", playUrl: "", webUrl: "https://www.copy.ai", desc: "Generates high-converting product descriptions, email sequences, and social media captions for online stores." },
+            { id: 12, badge: "Popular", name: "AdCreative.ai", category: "Ad Design & Creatives", price: "Paid (7-Day Free Trial)", playUrl: "", webUrl: "https://www.adcreative.ai", desc: "Creates conversion-focused ad banners and social media creatives automatically for e-commerce campaigns." },
+            { id: 13, badge: "", name: "Remove.bg", category: "Product Photo Editing", price: "Freemium (Free Plan Available)", playUrl: "", webUrl: "https://www.remove.bg", desc: "Automatically removes backgrounds from product images in seconds for clean e-commerce listings." },
+            { id: 14, badge: "New", name: "Pebblely", category: "Product Photography & Backgrounds", price: "Freemium (Free Plan Available)", playUrl: "", webUrl: "https://pebblely.com", desc: "Places simple product photos into realistic, studio-style AI backgrounds for marketing and store pages." },
+            { id: 15, badge: "New", name: "Flair.ai", category: "Product Photo & Scene Generation", price: "Freemium (Free Plan Available)", playUrl: "", webUrl: "https://flair.ai", desc: "Designs branded product photography scenes using drag-and-drop AI props and lighting." },
+            { id: 16, badge: "", name: "Claid.ai", category: "Image Enhancement & Upscaling", price: "Paid (Free Trial Available)", playUrl: "", webUrl: "https://claid.ai", desc: "Enhances resolution, lighting, and consistency of user-generated and supplier product photos." },
+            { id: 17, badge: "Popular", name: "Manychat", category: "Instagram & WhatsApp Automation", price: "Freemium (Free Plan Available)", playUrl: "", webUrl: "https://manychat.com", desc: "Automates DMs, comment replies, and product recommendations on Instagram, Facebook, and WhatsApp." },
+            { id: 18, badge: "", name: "Intercom", category: "AI Customer Support", price: "Paid (14-Day Free Trial)", playUrl: "", webUrl: "https://www.intercom.com", desc: "Uses AI agents to resolve customer support tickets, order tracking queries, and refund questions automatically." },
+            { id: 19, badge: "", name: "Zendesk", category: "Customer Service & Ticketing", price: "Paid (14-Day Free Trial)", playUrl: "", webUrl: "https://www.zendesk.com", desc: "Manages multi-channel customer support with AI-powered ticket routing and automated responses." },
+            { id: 20, badge: "", name: "Chatfuel", category: "WhatsApp & Messenger Chatbot", price: "Paid (Free Trial Available)", playUrl: "", webUrl: "https://chatfuel.com", desc: "Builds no-code AI chatbots for WhatsApp and Messenger to recover abandoned carts and answer FAQs." },
+            { id: 21, badge: "", name: "Omnisend", category: "Email & SMS Marketing", price: "Freemium (Free Plan Available)", playUrl: "", webUrl: "https://www.omnisend.com", desc: "Provides pre-built e-commerce email and SMS automation workflows with AI subject line and content tools." },
+            { id: 22, badge: "", name: "Mailchimp", category: "Email Marketing & Automation", price: "Freemium (Free Plan Available)", playUrl: "https://play.google.com/store/apps/details?id=com.mailchimp.mailchimp", webUrl: "https://mailchimp.com", desc: "Helps online stores send targeted email campaigns, newsletters, and AI-assisted product recommendations." },
+            { id: 23, badge: "", name: "Brevo", category: "Email, SMS & CRM", price: "Freemium (Free Plan Available)", playUrl: "", webUrl: "https://www.brevo.com", desc: "Combines email marketing, WhatsApp campaigns, and customer CRM with AI send-time optimization." },
+            { id: 24, badge: "", name: "Privy", category: "Popups, Email & SMS", price: "Paid (15-Day Free Trial)", playUrl: "", webUrl: "https://www.privy.com", desc: "Captures website visitors using smart popups, spin-to-win wheels, and automated cart recovery emails." },
+            { id: 25, badge: "", name: "Rebuy", category: "AI Upsell & Cross-Sell", price: "Paid (21-Day Free Trial)", playUrl: "", webUrl: "https://www.rebuyengine.com", desc: "Powers personalized product recommendations, smart carts, and post-purchase upsells to boost order value." },
+            { id: 26, badge: "", name: "Nosto", category: "Store Personalization & Search", price: "Paid (Free Trial Available)", playUrl: "", webUrl: "https://www.nosto.com", desc: "Personalizes product recommendations, merchandising, and onsite search journeys for each shopper." },
+            { id: 27, badge: "Popular", name: "CapCut", category: "Video Editing & Ad Creatives", price: "Freemium (Free Plan Available)", playUrl: "", webUrl: "https://www.capcut.com", desc: "Creates short-form product ads, reels, and captions quickly on web and desktop." },
+            { id: 28, badge: "", name: "Algolia", category: "AI Site Search & Merchandising", price: "Freemium (Free Plan Available)", playUrl: "", webUrl: "https://www.algolia.com", desc: "Delivers fast typo-tolerant search results and AI ranking to help shoppers find products faster." },
+            { id: 29, badge: "", name: "Klevu", category: "AI Search & Discovery", price: "Paid (Free Trial Available)", playUrl: "", webUrl: "https://www.klevu.com", desc: "Improves product discovery with natural-language search and smart category merchandising." },
+            { id: 30, badge: "", name: "Growave", category: "Loyalty, Reviews & Wishlist", price: "Freemium (Free Plan Available)", playUrl: "", webUrl: "https://www.growave.io", desc: "Combines wishlists, product reviews, loyalty points, and referrals in one store growth suite." },
+            { id: 31, badge: "", name: "Loox", category: "Photo & Video Reviews", price: "Paid (14-Day Free Trial)", playUrl: "", webUrl: "https://loox.io", desc: "Collects visual customer reviews with photos and videos to boost social proof on product pages." },
+            { id: 32, badge: "", name: "Okendo", category: "Customer Reviews & Attributes", price: "Paid (14-Day Free Trial)", playUrl: "", webUrl: "https://www.okendo.io", desc: "Captures high-impact customer reviews and fit/style attributes tailored to online brands." },
+            { id: 33, badge: "", name: "Prisync", category: "Dynamic Pricing & Competitor Tracking", price: "Paid (14-Day Free Trial)", playUrl: "", webUrl: "https://prisync.com", desc: "Monitors competitor prices and stock availability to help optimize product pricing rules." },
+            { id: 34, badge: "", name: "Competera", category: "AI Price Optimization", price: "Paid (Free Trial Available)", playUrl: "", webUrl: "https://competera.ai", desc: "Uses machine learning to recommend price changes that protect margins and lift conversion." },
+            { id: 35, badge: "", name: "Inventory Planner", category: "Demand Forecasting & Stock", price: "Paid (14-Day Free Trial)", playUrl: "", webUrl: "https://www.inventory-planner.com", desc: "Forecasts demand and generates purchase order suggestions to prevent stockouts or overstock." },
+            { id: 36, badge: "New", name: "Prediko", category: "AI Inventory & Replenishment", price: "Paid (14-Day Free Trial)", playUrl: "", webUrl: "https://www.prediko.io", desc: "Helps growing stores plan stock replenishment, supplier orders, and cashflow ahead of peak seasons." },
+            { id: 37, badge: "", name: "RetentionX", category: "Customer Retention & LTV Analytics", price: "Paid (Free Trial Available)", playUrl: "", webUrl: "https://www.retentionx.com", desc: "Analyzes repeat purchase behavior, churn risk, and customer lifetime value across store cohorts." },
+            { id: 38, badge: "Popular", name: "Triple Whale", category: "E-Commerce Attribution & Analytics", price: "Paid (Free Trial Available)", playUrl: "", webUrl: "https://www.triplewhale.com", desc: "Tracks ad spend return, blended ROAS, and store performance metrics in one unified dashboard." },
+            { id: 39, badge: "", name: "Lifetimely", category: "LTV & Cohort Analytics", price: "Paid (14-Day Free Trial)", playUrl: "", webUrl: "https://www.lifetimely.com", desc: "Measures customer lifetime value, profit margins, and repeat order trends over time." },
+            { id: 40, badge: "", name: "Surfer SEO", category: "AI SEO & Content Optimization", price: "Paid (7-Day Free Trial)", playUrl: "", webUrl: "https://surferseo.com", desc: "Helps structure category and blog content for search rankings using keyword and SERP insights." },
+            { id: 41, badge: "", name: "Semrush", category: "SEO, Keywords & Competitor Research", price: "Freemium (Free Plan Available)", playUrl: "", webUrl: "https://www.semrush.com", desc: "Finds high-intent keywords, audits site SEO health, and tracks organic search visibility." },
+            { id: 42, badge: "", name: "Ahrefs", category: "Backlinks & Keyword Research", price: "Paid (Free Webmaster Tools)", playUrl: "", webUrl: "https://ahrefs.com", desc: "Researches search demand, content gaps, and backlink profiles for organic store growth." },
+            { id: 43, badge: "New", name: "HeyGen", category: "AI Video & Spokesperson Ads", price: "Freemium (Free Plan Available)", playUrl: "", webUrl: "https://www.heygen.com", desc: "Generates AI spokesperson and product explainer videos with multilingual voiceovers." },
+            { id: 44, badge: "", name: "Synthesia", category: "AI Presenter Videos", price: "Paid (Free Trial Available)", playUrl: "", webUrl: "https://www.synthesia.io", desc: "Turns scripts into clean training, onboarding, and product overview videos without cameras." },
+            { id: 45, badge: "", name: "Descript", category: "Video, Audio & Caption Editing", price: "Freemium (Free Plan Available)", playUrl: "", webUrl: "https://www.descript.com", desc: "Edits videos and promos by editing text transcripts, adding captions, and cleaning audio." },
+            { id: 46, badge: "", name: "Richpanel", category: "Self-Service Support & Helpdesk", price: "Paid (14-Day Free Trial)", playUrl: "", webUrl: "https://www.richpanel.com", desc: "Reduces repetitive support tickets with self-service order portals and automated replies." },
+            { id: 47, badge: "", name: "Postscript", category: "E-Commerce SMS Marketing", price: "Freemium (Free Plan Available)", playUrl: "", webUrl: "https://postscript.io", desc: "Runs targeted SMS campaigns, VIP drops, and automated cart recovery flows for online stores." },
+            { id: 48, badge: "", name: "Vitals", category: "All-in-One Store Conversion Suite", price: "Paid (30-Day Free Trial)", playUrl: "", webUrl: "https://vitals.co", desc: "Bundles reviews, upsells, bundles, trust badges, and currency/announcement tools in one app." },
+            { id: 49, badge: "", name: "Smile.io", category: "Loyalty & Referral Rewards", price: "Freemium (Free Plan Available)", playUrl: "", webUrl: "https://smile.io", desc: "Launches points, VIP tiers, and referral rewards to turn first-time buyers into repeat customers." },
+            { id: 50, badge: "New", name: "Zigpoll", category: "Post-Purchase Surveys & Insights", price: "Freemium (Free Plan Available)", playUrl: "", webUrl: "https://www.zigpoll.com", desc: "Asks quick post-checkout questions like 'How did you hear about us?' to guide marketing spend." }
+        ];
+        // Load custom user-added tools from browser storage + merge with DEFAULT_TOOLS
+        let customTools = JSON.parse(localStorage.getItem("ecomai_custom_tools") || "[]");
+        let TOOLS = [...DEFAULT_TOOLS, ...customTools];
+        let savedIds = JSON.parse(localStorage.getItem("ecomai_saved_ids") || "[]");
+        let showOnlySaved = false;
+        
+        const gradients = [
+            "linear-gradient(135deg, #6366f1, #3b82f6)",
+            "linear-gradient(135deg, #ec4899, #f43f5e)",
+            "linear-gradient(135deg, #10b981, #059669)",
+            "linear-gradient(135deg, #f59e0b, #ea580c)",
+            "linear-gradient(135deg, #8b5cf6, #6d28d9)",
+            "linear-gradient(135deg, #06b6d4, #2563eb)"
+        ];
+        
+        // 1. Smart Link Routing (Play Store vs Official Website)
+        function getBestLink(tool) {
+            if (tool.playUrl && tool.playUrl.trim() !== "") {
+                return {
+                    url: tool.playUrl.trim(),
+                    label: "Play Store",
+                    icon: "▶",
+                    btnClass: "btn-play-link"
+                };
+            }
+            return {
+                url: tool.webUrl.trim(),
+                label: "Official Website",
+                icon: "🌐",
+                btnClass: "btn-web-link"
+            };
+        }
+        
+        function showToast(msg) {
+            const toast = document.getElementById("toastMsg");
+            toast.textContent = msg;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 3000);
+        }
+        
+        // 2. Automatic Count & Category Dropdown Updater
+        function syncCountsAndCategories() {
+            document.getElementById("savedCount").textContent = savedIds.length;
+            document.getElementById("heroCountBadge").textContent = `✦ ${TOOLS.length} Curated E-Commerce AI Tools`;
+        
+            const catSelect = document.getElementById("categorySelect");
+            const currentVal = catSelect.value;
+            const uniqueCats = [...new Set(TOOLS.map(t => t.category))].sort();
+        
+            catSelect.innerHTML = `<option value="All">All Categories (${uniqueCats.length})</option>` +
+                uniqueCats.map(cat => `<option value="${cat}">${cat}</option>`).join("");
+        
+            if (uniqueCats.includes(currentVal)) {
+                catSelect.value = currentVal;
+            }
+        }
+        
+        function toggleSave(id, e) {
+            if (e) e.stopPropagation();
+            if (savedIds.includes(id)) {
+                savedIds = savedIds.filter(item => item !== id);
+                showToast("Removed from Saved tools");
+            } else {
+                savedIds.push(id);
+                showToast("★ Tool saved to your list");
+            }
+            localStorage.setItem("ecomai_saved_ids", JSON.stringify(savedIds));
+            syncCountsAndCategories();
+            renderTools();
+        }
+        
+        function toggleSavedView() {
+            showOnlySaved = !showOnlySaved;
+            document.getElementById("savedFilterBtn").classList.toggle("active", showOnlySaved);
+            renderTools();
+        }
+        
+        // 3. Quick Detail Modal + Share + Report Broken Link
+        function openDetailModal(id) {
+            const tool = TOOLS.find(t => t.id === id);
+            if (!tool) return;
+            const linkInfo = getBestLink(tool);
+            const grad = gradients[tool.id % gradients.length];
+            const badgeHTML = tool.badge 
+                ? `<span class="status-badge ${tool.badge === 'New' ? 'badge-new' : 'badge-popular'}">${tool.badge === 'New' ? '✨ New' : '🔥 Popular'}</span>` 
+                : "";
+        
+            document.getElementById("detailModalContent").innerHTML = `
+                <button class="close-modal" onclick="closeDetailModal()">✕</button>
+                <div class="tool-identity" style="margin-bottom: 14px; cursor: default;">
+                    <div class="tool-avatar" style="background: ${grad};">${tool.name[0]}</div>
+                    <div>
+                        <h2 style="font-size: 1.25rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            #${tool.id} ${tool.name} ${badgeHTML}
+                        </h2>
+                        <span style="color: #a5b4fc; font-size: 0.85rem;">${tool.category}</span>
+                    </div>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;">
+                    <span class="tag ${getPriceClass(tool.price)}">${tool.price}</span>
+                    <span class="tag link-type-tag">Destination: ${linkInfo.icon} ${linkInfo.label}</span>
+                </div>
+                <p style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.65;">${tool.desc}</p>
+                
+                <div class="modal-footer-actions">
+                    <div class="utility-actions">
+                        <button class="btn-util" onclick="shareTool(${tool.id})">📤 Share</button>
+                        <button class="btn-util btn-report" onclick="reportBrokenLink(${tool.id})">🚩 Report Link</button>
+                    </div>
+                    <a href="${linkInfo.url}" target="_blank" rel="noopener noreferrer" class="btn-smart-link ${linkInfo.btnClass}">
+                        ${linkInfo.icon} Open ${linkInfo.label} ↗
+                    </a>
+                </div>
+            `;
+            document.getElementById("detailModal").classList.add("open");
+        }
+        
+        function closeDetailModal() {
+            document.getElementById("detailModal").classList.remove("open");
+        }
+        
+        function shareTool(id) {
+            const tool = TOOLS.find(t => t.id === id);
+            if (!tool) return;
+            const linkInfo = getBestLink(tool);
+            const shareText = `Check out ${tool.name} (${tool.category}) for E-Commerce: ${tool.desc} — ${linkInfo.url}`;
+        
+            if (navigator.share) {
+                navigator.share({ title: tool.name, text: shareText, url: linkInfo.url }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(shareText);
+                showToast("📋 Tool link & details copied to clipboard!");
+            }
+        }
+        
+        function reportBrokenLink(id) {
+            const tool = TOOLS.find(t => t.id === id);
+            if (!tool) return;
+            let reports = JSON.parse(localStorage.getItem("ecomai_broken_reports") || "[]");
+            if (!reports.includes(id)) {
+                reports.push(id);
+                localStorage.setItem("ecomai_broken_reports", JSON.stringify(reports));
+            }
+            showToast(`🚩 Reported link for "${tool.name}". Thank you!`);
+        }
+        
+        // 4. Add New Tool Modal (Direct Save + Code Generator)
+        function openAddModal() {
+            document.getElementById("generatedCodeBox").style.display = "none";
+            document.getElementById("addModal").classList.add("open");
+        }
+        
+        function closeAddModal() {
+            document.getElementById("addModal").classList.remove("open");
+        }
+        
+        function handleAddTool(e) {
+            e.preventDefault();
+            const nextId = TOOLS.length > 0 ? Math.max(...TOOLS.map(t => t.id)) + 1 : 1;
+            const newTool = {
+                id: nextId,
+                badge: "New",
+                name: document.getElementById("newToolName").value.trim(),
+                category: document.getElementById("newToolCat").value.trim(),
+                price: document.getElementById("newToolPrice").value,
+                playUrl: document.getElementById("newToolPlay").value.trim(),
+                webUrl: document.getElementById("newToolWeb").value.trim(),
+                desc: document.getElementById("newToolDesc").value.trim()
+            };
+        
+            customTools.push(newTool);
+            localStorage.setItem("ecomai_custom_tools", JSON.stringify(customTools));
+            TOOLS = [...DEFAULT_TOOLS, ...customTools];
+        
+            const codeSnippet = `{ id: ${newTool.id}, badge: "New", name: "${newTool.name}", category: "${newTool.category}", price: "${newTool.price}", playUrl: "${newTool.playUrl}", webUrl: "${newTool.webUrl}", desc: "${newTool.desc}" },`;
+            const codeBox = document.getElementById("generatedCodeBox");
+            codeBox.style.display = "block";
+            codeBox.innerHTML = `<div style="color:#94a3b8; margin-bottom:4px;">✅ Added live to site! Copy code below if updating source file:</div>${codeSnippet}`;
+        
+            syncCountsAndCategories();
+            renderTools();
+            document.getElementById("addToolForm").reset();
+            showToast(`✨ "${newTool.name}" added to directory!`);
+        }
+        
+        function getPriceClass(price) {
+            const p = price.toLowerCase();
+            if (p === "free" || p.startsWith("free ")) return "pricing-free";
+            if (p.includes("freemium")) return "pricing-freemium";
+            return "pricing-paid";
+        }
+        
+        function renderTools() {
+            const query = document.getElementById("searchInput").value.toLowerCase().trim();
+            const selectedCat = document.getElementById("categorySelect").value;
+            const selectedPrice = document.getElementById("priceSelect").value;
+            const sortBy = document.getElementById("sortSelect").value;
+        
+            let filtered = TOOLS.filter(tool => {
+                const matchesCat = selectedCat === "All" || tool.category === selectedCat;
+                const matchesSaved = !showOnlySaved || savedIds.includes(tool.id);
+        
+                const p = tool.price.toLowerCase();
+                let matchesPrice = true;
+                if (selectedPrice === "Free") matchesPrice = p.includes("free") && !p.startsWith("paid");
+                if (selectedPrice === "Paid") matchesPrice = p.startsWith("paid");
+        
+                const matchesQuery =
+                    tool.name.toLowerCase().includes(query) ||
+                    tool.category.toLowerCase().includes(query) ||
+                    tool.desc.toLowerCase().includes(query);
+        
+                return matchesCat && matchesSaved && matchesPrice && matchesQuery;
+            });
+        
+            if (sortBy === "name") {
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
+            } else if (sortBy === "popular") {
+                filtered.sort((a, b) => (b.badge ? 1 : 0) - (a.badge ? 1 : 0));
+            } else {
+                filtered.sort((a, b) => a.id - b.id);
+            }
+        
+            document.getElementById("resultsCount").textContent = `Showing ${filtered.length} of ${TOOLS.length} tools`;
+            const grid = document.getElementById("toolsGrid");
+        
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="empty-state"><h3>No matching tools found</h3><p style="margin-top:6px;">Try clearing your search or changing filters.</p></div>`;
+                return;
+            }
+        
+            grid.innerHTML = filtered.map(tool => {
+                const isSaved = savedIds.includes(tool.id);
+                const linkInfo = getBestLink(tool);
+                const grad = gradients[tool.id % gradients.length];
+                const badgeHTML = tool.badge 
+                    ? `<span class="status-badge ${tool.badge === 'New' ? 'badge-new' : 'badge-popular'}">${tool.badge === 'New' ? '✨ New' : '🔥 Popular'}</span>` 
+                    : "";
+        
+                return `
+                    <article class="tool-card">
+                        <div>
+                            <div class="card-header">
+                                <div class="tool-identity" onclick="openDetailModal(${tool.id})">
+                                    <div class="tool-avatar" style="background: ${grad};">${tool.name[0]}</div>
+                                    <div class="tool-title-wrap">
+                                        <h3>${tool.name} ${badgeHTML}</h3>
+                                        <span class="tool-category">${tool.category}</span>
+                                    </div>
+                                </div>
+                                <button class="save-btn ${isSaved ? "saved" : ""}" onclick="toggleSave(${tool.id}, event)" title="Save Tool">
+                                    ${isSaved ? "★" : "☆"}
+                                </button>
+                            </div>
+                            <p class="tool-desc">${tool.desc}</p>
+                            <div class="tool-meta-row">
+                                <span class="tag ${getPriceClass(tool.price)}">${tool.price}</span>
+                                <span class="tag link-type-tag">${linkInfo.icon} ${linkInfo.label}</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn-details" onclick="openDetailModal(${tool.id})">Details</button>
+                            <a href="${linkInfo.url}" target="_blank" rel="noopener noreferrer" class="btn-smart-link ${linkInfo.btnClass}">
+                                ${linkInfo.icon} ${linkInfo.label} ↗
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+        
+        // Close modals on backdrop click
+        window.addEventListener("click", (e) => {
+            if (e.target.id === "detailModal") closeDetailModal();
+            if (e.target.id === "addModal") closeAddModal();
+        });
+        
+        document.getElementById("searchInput").addEventListener("input", renderTools);
+        document.getElementById("categorySelect").addEventListener("change", renderTools);
+        document.getElementById("priceSelect").addEventListener("change", renderTools);
+        document.getElementById("sortSelect").addEventListener("change", renderTools);
+        
+        syncCountsAndCategories();
+        renderTools();
+            </script>
+        </body>
+        </html>
+       
